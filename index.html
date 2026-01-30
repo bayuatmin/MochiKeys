@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MochiKeys ✨ Toko Gantungan Kunci Gemoy</title>
+    <!-- Font Google: Fredoka One (Untuk Judul yang Gemoy) & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Ikon FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. SETUP WARNA & FONT GEMOY --- */
+        :root {
+            --primary: #FFB7B2;      /* Salmon Pink */
+            --secondary: #B5EAD7;    /* Mint Green */
+            --accent: #FF9AA2;       /* Darker Pink */
+            --highlight: #E2F0CB;    /* Soft Yellowish */
+            --text: #6B5B95;         /* Soft Purple Grey */
+            --white: #ffffff;
+            --radius: 25px;          /* Super Rounded */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background-color: #FFF5F7; 
+            color: var(--text);
+            overflow-x: hidden; /* Mencegah scroll horizontal dari dekorasi */
+        }
+
+        /* Latar Belakang Polka Dot */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(#FFDAC1 20%, transparent 20%);
+            background-size: 30px 30px;
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        h1, h2, h3, .logo { font-family: 'Fredoka', sans-serif; letter-spacing: 0.5px; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- 2. NAVBAR SUPER IMUT --- */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(255, 183, 178, 0.2);
+            border-bottom: 3px dashed var(--secondary);
+        }
+
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { 
+            font-size: 1.8rem; 
+            color: var(--accent); 
+            text-decoration: none;
+            text-shadow: 2px 2px 0px #FFF;
+        }
+        .logo i { color: #FFDAC1; margin-right: 8px; animation: spin 10s linear infinite; }
+
+        /* TOMBOL KERANJANG BENTUK HATI */
+        .cart-btn-wrapper { position: relative; cursor: pointer; }
+        
+        .cart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px; /* Pill shape */
+            font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 #ff9eb5; /* 3D Effect */
+        }
+        
+        .cart-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #ff9eb5;
+        }
+        .cart-btn:hover { filter: brightness(1.1); }
+        
+        .cart-badge {
+            background-color: #FF6F61;
+            color: white;
+            font-size: 0.8rem;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            border: 2px solid white;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* --- 3. HERO SECTION DENGAN ANIMASI --- */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+        .hero h1 { 
+            font-size: 3rem; 
+            color: var(--accent); 
+            text-shadow: 3px 3px 0px #FFF;
+            margin-bottom: 20px;
+        }
+        .hero p { font-size: 1.2rem; color: #888; margin-bottom: 30px; font-weight: 600; }
+        
+        .hero-img-container {
+            position: relative;
+            display: inline-block;
+        }
+        .hero-img {
+            max-width: 80%;
+            border-radius: 30px;
+            border: 8px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* --- 4. KARTU PRODUK (POLAROID STYLE) --- */
+        .section-title { text-align: center; margin: 60px 0 40px; font-size: 2.5rem; color: var(--text); }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: visible; /* Agar dekorasi bisa keluar */
+            box-shadow: 0 10px 20px rgba(107, 91, 149, 0.1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy */
+            position: relative;
+            border: 4px solid white;
+        }
+        .card:hover { transform: scale(1.05) rotate(-2deg); z-index: 10; border-color: var(--secondary); }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 220px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        .card-img { width: 100%; height: 100%; object-fit: cover; }
+
+        .card-body { padding: 10px 15px 20px; text-align: center; }
+        .card-title { font-size: 1.3rem; color: var(--text); margin-bottom: 5px; }
+        .card-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; display: block; margin-bottom: 15px; }
+        
+        .btn-add {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary);
+            color: #558B6E;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #96DEB3;
+        }
+        .btn-add:active { transform: translateY(4px); box-shadow: none; }
+        .btn-add:hover { background: #C1F0DB; }
+
+        /* --- 5. SIDEBAR KERANJANG (GLASSMORPHISM) --- */
+        .cart-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: 999;
+            display: none; opacity: 0; transition: opacity 0.3s;
+        }
+        .cart-sidebar {
+            position: fixed; top: 0; right: -400px; width: 380px; max-width: 90%; height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+            transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Pop effect */
+            display: flex; flex-direction: column;
+            border-left: 5px solid var(--primary);
+        }
+
+        .cart-sidebar.active { right: 0; }
+        .cart-overlay.active { display: block; opacity: 1; }
+
+        .cart-header {
+            padding: 20px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .close-cart { background: white; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; color: var(--accent); }
+
+        .cart-items { flex-grow: 1; overflow-y: auto; padding: 20px; }
+        
+        .cart-item {
+            display: flex; gap: 15px; margin-bottom: 20px;
+            background: #FFF5F7; padding: 10px; border-radius: 15px;
+        }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; border: 2px solid white; }
+        .item-details { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+        .item-name { font-weight: 700; font-size: 1rem; color: var(--text); }
+        .item-price { color: var(--accent); font-size: 0.9rem; }
+        .remove-btn { color: #FF6F61; cursor: pointer; font-size: 0.8rem; margin-top: 5px; text-decoration: underline; }
+
+        .cart-footer { padding: 25px; background: white; border-top: 2px dashed #eee; }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.4rem; font-family: 'Fredoka', sans-serif; color: var(--text); margin-bottom: 20px; }
+        
+        .btn-checkout {
+            width: 100%; padding: 15px; background: #25D366; color: white;
+            border: none; border-radius: 50px; font-weight: 700; font-size: 1.1rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 6px 0 #128C7E;
+            transition: 0.2s;
+        }
+        .btn-checkout:active { transform: translateY(4px); box-shadow: none; }
+
+        /* --- 6. ANIMASI & MEDIA QUERIES --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Dekorasi Latar Belakang */
+        .decor-1 { position: absolute; top: 10%; left: 5%; font-size: 2rem; color: var(--secondary); opacity: 0.5; animation: float 5s infinite; }
+        .decor-2 { position: absolute; top: 20%; right: 10%; font-size: 1.5rem; color: var(--primary); opacity: 0.5; animation: float 7s infinite reverse; }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .cart-sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container nav-flex">
+            <a href="#" class="logo"><i class="fas fa-ghost"></i> MochiKeys</a>
+            
+            <div class="cart-btn-wrapper" onclick="toggleCart()">
+                <button class="cart-btn">
+                    <i class="fas fa-shopping-bag"></i> Tas Saya
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <!-- Elemen Dekorasi Melayang -->
+        <i class="fas fa-star decor-1"></i>
+        <i class="fas fa-heart decor-2"></i>
+
+        <div class="container">
+            <h1>Aksesoris Lucu Untukmu ✨</h1>
+            <p>Koleksi gantungan kunci kawaii dari Jepang yang bikin hati meleleh~</p>
+            <div class="hero-img-container">
+                <img src="https://i.pinimg.com/1200x/5b/e8/94/5be894093d9ba06782658c8902b571b3.jpg" alt="Koleksi Lucu" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Produk -->
+    <section class="container">
+        <h2 class="section-title">Pilih Favoritmu! 🧸</h2>
+        <div class="product-grid" id="product-list">
+            <!-- Produk akan di-render JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 40px 20px; color: #999; font-size: 0.9rem;">
+        <p>© 2023 MochiKeys. Dibuat dengan 🍰 dan ☕</p>
+    </footer>
+
+    <!-- KOMPONEN KERANJANG -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3 style="font-family: 'Fredoka', sans-serif;">Tas Belanja 🛍️</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <div style="text-align:center; margin-top:50px; color:#bbb;">
+                <i class="fas fa-cat" style="font-size:3rem; margin-bottom:10px;"></i>
+                <p>Belum ada barang nih~</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cart-total">Rp 0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkoutWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Order Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        // --- 1. DATA PRODUK ---
+        const products = [
+            { id: 1, name: "Panda Sleepy", price: 18000, img: "https://i.pinimg.com/1200x/33/83/e2/3383e2903d3abe1ad6d673f6b9838b85.jpg" },
+            { id: 2, name: "Bunny Pastel", price: 22000, img: "https://i.pinimg.com/1200x/6a/ed/68/6aed6889c6086c0be283dcb85292e3a5.jpg" },
+            { id: 3, name: "Sakura Mochi", price: 20000, img: "https://i.pinimg.com/1200x/12/4c/3c/124c3c7520ca3bbf587f9348531de35f.jpg" },
+            { id: 4, name: "Ghost Shy", price: 15000, img: "https://i.pinimg.com/1200x/84/2a/8e/842a8e5fb3df29be552df53cde4fa3ce.jpg" },
+            { id: 5, name: "Capybara Chill", price: 25000, img: "https://i.pinimg.com/1200x/df/0e/86/df0e862bbdabb3056c72436d7775cea5.jpg" },
+            { id: 6, name: "Cloudy Day", price: 17000, img: "https://i.pinimg.com/1200x/2a/d7/c6/2ad7c6c49f43a2df3f853ff489fcbb7f.jpg" },
+            { id: 7, name: "Dino Dino", price: 19000, img: "https://i.pinimg.com/1200x/64/f9/a4/64f9a4b6e6bb3aa576f6261248dc293c.jpg" },
+            { id: 8, name: "Star Magic", price: 23000, img: "https://i.pinimg.com/1200x/88/56/45/88564519a9b29e2db7063e5b92e98ca5.jpg" },
+        ];
+
+        // --- 2. KONFIGURASI WA ---
+        const WA_NUMBER = "6281234567890"; 
+
+        let cart = [];
+        const productList = document.getElementById('product-list');
+
+        // --- 3. RENDER ---
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="card-img-wrapper">
+                    <img src="${product.img}" alt="${product.name}" class="card-img">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">${product.name}</h3>
+                    <span class="card-price">Rp ${product.price.toLocaleString('id-ID')}</span>
+                    <button class="btn-add" onclick="addToCart(${product.id})">
+                        <i class="fas fa-plus"></i> Ambil!
+                    </button>
+                </div>
+            `;
+            productList.appendChild(card);
+        });
+
+        // --- 4. FUNGSI KERANJANG ---
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+            document.getElementById('cart-overlay').classList.toggle('active');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            
+            // Efek "Pop" kecil pada tombol
+            const btn = event.currentTarget;
+            btn.style.transform = "scale(0.9)";
+            setTimeout(() => { btn.style.transform = "scale(1)"; }, 150);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; margin-top:50px; color:#bbb;">
+                        <i class="fas fa-cat" style="font-size:3rem; margin-bottom:10px;"></i>
+                        <p>Belum ada barang nih~</p>
+                    </div>`;
+            } else {
+                cart.forEach((item, index) => {
+                    totalPrice += item.price;
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'cart-item';
+                    itemEl.innerHTML = `
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="item-details">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">Rp ${item.price.toLocaleString('id-ID')}</div>
+                            <span class="remove-btn" onclick="removeFromCart(${index})">Hapus 😢</span>
+                        </div>
+                    `;
+                    container.appendChild(itemEl);
+                });
+            }
+
+            document.getElementById('cart-total').innerText = 'Rp ' + totalPrice.toLocaleString('id-ID');
+        }
+
+        // --- 5. CHECKOUT WA ---
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Tas belanja masih kosong kakak~");
+                return;
+            }
+
+            let message = "Halo Kak, aku mau order lucu-lucu ini ya:%0A";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                message += `✨ ${item.name} - Rp ${item.price.toLocaleString('id-ID')}%0A`;
+                total += item.price;
+            });
+
+            message += `%0A*Total: Rp ${total.toLocaleString('id-ID')}*`;
+            message += "%0A%0ATolong diproses ya min! 🙏";
+
+            const url = `https://wa.me/${WA_NUMBER}?text=${message}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
